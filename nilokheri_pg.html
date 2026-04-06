@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nilokheri PG & Rentals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #faf6f0;
+      --brown: #3b2a1a;
+      --gold: #c8922a;
+      --gold-light: #e8b84b;
+      --blue: #1a3a5c;
+      --green: #2a6645;
+      --purple: #4a2a6e;
+      --shadow: 0 4px 24px rgba(59,42,26,0.12);
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--brown);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--brown);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+
+    header .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    header .logo span {
+      color: #fff;
+      font-size: 0.8rem;
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: -4px;
+    }
+
+    nav a {
+      color: #e8dcc8;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(120deg, var(--brown) 0%, #5a3e28 60%, var(--gold) 100%);
+      padding: 60px 40px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(200,146,42,0.13);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #e8dcc8;
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding: 32px 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 30px;
+      border: 2.5px solid var(--brown);
+      background: transparent;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--brown);
+      transition: all 0.22s;
+    }
+
+    .tab-btn.boys.active,  .tab-btn.boys:hover  { background: var(--blue);   border-color: var(--blue);   color: #fff; }
+    .tab-btn.girls.active, .tab-btn.girls:hover { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .tab-btn.rented.active,.tab-btn.rented:hover{ background: var(--green);  border-color: var(--green);  color: #fff; }
+
+    /* SECTION */
+    .section {
+      display: none;
+      padding: 32px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section.active { display: block; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .boys .badge   { background: var(--blue); }
+    .girls .badge  { background: var(--purple); }
+    .rented .badge { background: var(--green); }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--brown);
+    }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* SINGLE CARD */
+    .pg-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .pg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(59,42,26,0.16);
+    }
+
+    .card-top-strip { height: 6px; width: 100%; }
+    .boys .card-top-strip   { background: var(--blue); }
+    .girls .card-top-strip  { background: var(--purple); }
+    .rented .card-top-strip { background: var(--green); }
+
+    /* Photo */
+    .card-photo {
+      width: 100%;
+      height: 170px;
+      background: #f0ebe3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      color: #b0a090;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-photo:hover { background: #e8e0d4; }
+    .card-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      position: absolute; top: 0; left: 0;
+    }
+    .card-photo .photo-icon { font-size: 2rem; }
+
+    /* Card body */
+    .card-body { padding: 18px 20px 20px; }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--brown);
+      margin-bottom: 14px;
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.2s;
+    }
+    .card-title:focus { border-bottom: 1px dashed var(--gold); }
+
+    .card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .card-row:last-child { margin-bottom: 0; }
+
+    .card-label {
+      font-weight: 600;
+      color: #7a5c3a;
+      min-width: 90px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding-top: 2px;
+    }
+
+    .card-value {
+      color: var(--brown);
+      font-size: 0.93rem;
+      flex: 1;
+      outline: none;
+      border-bottom: 1px dashed transparent;
+      transition: border-color 0.2s;
+      word-break: break-word;
+    }
+    .card-value:focus { border-bottom: 1px dashed var(--gold); }
+
+    /* Status */
+    .card-status {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2;
+      user-select: none;
+    }
+    .card-status.available { background: #d4f0e0; color: #1a6640; }
+    .card-status.full      { background: #fde8e0; color: #b84c2a; }
+
+    /* Delete */
+    .card-delete {
+      position: absolute;
+      top: 12px; left: 14px;
+      background: rgba(255,255,255,0.85);
+      border: none;
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+      color: #b84c2a;
+      transition: background 0.2s;
+    }
+    .card-delete:hover { background: #fde8e0; }
+
+    /* Empty */
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: #b0a090;
+      font-size: 1rem;
+      font-style: italic;
+      grid-column: 1 / -1;
+    }
+
+    /* Add button */
+    .add-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 2.5px dashed;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .boys .add-btn   { border-color: var(--blue);   color: var(--blue); }
+    .boys .add-btn:hover   { background: var(--blue);   color: #fff; }
+    .girls .add-btn  { border-color: var(--purple); color: var(--purple); }
+    .girls .add-btn:hover  { background: var(--purple); color: #fff; }
+    .rented .add-btn { border-color: var(--green);  color: var(--green); }
+    .rented .add-btn:hover { background: var(--green);  color: #fff; }
+
+    /* Footer */
+    footer {
+      background: var(--brown);
+      color: #e8dcc8;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+    footer strong { color: var(--gold-light); }
+
+    @media (max-width: 700px) {
+      header { padding: 0 16px; }
+      nav { display: none; }
+      .hero { padding: 40px 18px 36px; }
+      .hero h1 { font-size: 1.8rem; }
+      .section { padding: 20px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    Nilokheri PG & Rentals
+    <span>Accommodation Directory</span>
+  </div>
+  <nav>
+    <a href="#" onclick="showTab('boys')">Boys PG</a>
+    <a href="#" onclick="showTab('girls')">Girls PG</a>
+    <a href="#" onclick="showTab('rented')">Rented Rooms</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Find Your Perfect Stay in Nilokheri</h1>
+  <p>Browse Boys PG, Girls PG, and Rented Rooms — all in one place.</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn boys active" onclick="showTab('boys')">🏠 Boys PG</button>
+  <button class="tab-btn girls"       onclick="showTab('girls')">🏡 Girls PG</button>
+  <button class="tab-btn rented"      onclick="showTab('rented')">🔑 Rented Rooms</button>
+</div>
+
+<!-- BOYS PG -->
+<div class="section boys active" id="section-boys">
+  <div class="section-header">
+    <span class="badge">Boys PG</span>
+    <h2>Boys Paying Guest Listings</h2>
+  </div>
+  <div class="cards-grid" id="grid-boys">
+    <div class="empty-state">Details will be added soon. Click "+ Add Listing" to get started!</div>
+  </div>
+  <button class="add-btn" onclick="addCard('boys')">+ Add Listing</button>
+</div>
+
+<!-- GIRLS PG -->
+<div class="section girls" id="section-girls">
+  <div class="section-header">
+    <span class="badge">Girls PG</span>
+    <h2>Girls Paying Guest Listings</h2>
+  </div>
+  <div class="cards-grid" id="grid-girls">
+    <div class="empty-state">Details will be added soon. Click "+ Add Listing" to get started!</div>
+  </div>
+  <button class="add-btn" onclick="addCard('girls')">+ Add Listing</button>
+</div>
+
+<!-- RENTED ROOMS -->
+<div class="section rented" id="section-rented">
+  <div class="section-header">
+    <span class="badge">Rented Rooms</span>
+    <h2>Rented Room Listings</h2>
+  </div>
+  <div class="cards-grid" id="grid-rented">
+    <div class="empty-state">Details will be added soon. Click "+ Add Listing" to get started!</div>
+  </div>
+  <button class="add-btn" onclick="addCard('rented')">+ Add Listing</button>
+</div>
+
+<footer>
+  <p>&copy; 2025 <strong>Nilokheri PG & Rentals</strong> &nbsp;|&nbsp; Nilokheri, Haryana &nbsp;|&nbsp; All Rights Reserved</p>
+</footer>
+
+<script>
+  const cardCount = { boys: 0, girls: 0, rented: 0 };
+
+  function showTab(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + tab).classList.add('active');
+    document.querySelectorAll('.tab-btn.' + tab).forEach(b => b.classList.add('active'));
+  }
+
+  function addCard(type) {
+    const grid = document.getElementById('grid-' + type);
+    const empty = grid.querySelector('.empty-state');
+    if (empty) empty.remove();
+
+    cardCount[type]++;
+    const id = type + '-' + cardCount[type];
+
+    const card = document.createElement('div');
+    card.className = 'pg-card';
+    card.id = 'card-' + id;
+
+    card.innerHTML = `
+      <div class="card-top-strip"></div>
+      <span class="card-status available" onclick="toggleStatus(this)" title="Click to toggle">Available</span>
+      <button class="card-delete" onclick="deleteCard('${id}', '${type}')" title="Delete">✕</button>
+      <div class="card-photo" onclick="triggerPhoto('${id}')">
+        <span class="photo-icon">📷</span>
+        <span>Click to add photo</span>
+        <img id="img-${id}" src="" alt="" style="display:none"/>
+      </div>
+      <input type="file" id="file-${id}" accept="image/*" style="display:none" onchange="previewPhoto('${id}', this)"/>
+      <div class="card-body">
+        <div class="card-title" contenteditable="true">PG / Room Name</div>
+        <div class="card-row">
+          <span class="card-label">👤 Owner</span>
+          <span class="card-value" contenteditable="true">Owner Name</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">📍 Address</span>
+          <span class="card-value" contenteditable="true">Address, Nilokheri</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">💰 Rent</span>
+          <span class="card-value" contenteditable="true">₹ 0000 / month</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">📞 Contact</span>
+          <span class="card-value" contenteditable="true">9XXXXXXXXX</span>
+        </div>
+        <div class="card-row">
+          <span class="card-label">✅ Amenities</span>
+          <span class="card-value" contenteditable="true">WiFi, Food, AC</span>
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  }
+
+  function toggleStatus(el) {
+    if (el.classList.contains('available')) {
+      el.classList.replace('available', 'full');
+      el.textContent = 'Full';
+    } else {
+      el.classList.replace('full', 'available');
+      el.textContent = 'Available';
+    }
+  }
+
+  function deleteCard(id, type) {
+    const card = document.getElementById('card-' + id);
+    if (card) card.remove();
+    const grid = document.getElementById('grid-' + type);
+    if (grid.querySelectorAll('.pg-card').length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = 'Details will be added soon. Click "+ Add Listing" to get started!';
+      grid.appendChild(empty);
+    }
+  }
+
+  function triggerPhoto(id) {
+    document.getElementById('file-' + id).click();
+  }
+
+  function previewPhoto(id, input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('img-' + id);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        img.parentElement.querySelectorAll('span').forEach(s => s.style.display = 'none');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+
+</body>
+</html>
